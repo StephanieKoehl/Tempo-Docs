@@ -23,8 +23,8 @@
   "navbar": {
     "links": [
       {
-        "label": "GitHub",
-        "url": "https://github.com/TempoLabsAI"
+        "type": "github",
+        "href": "https://github.com/TempoLabsAI"
       }
     ]
   },
