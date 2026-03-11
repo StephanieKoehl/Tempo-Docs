@@ -1,0 +1,41 @@
+---
+title: "Figma Import"
+description: "Import designs from Figma into your codebase"
+---
+
+Tempo can import designs from Figma and convert them into real, working code in your project.
+
+## How It Works
+
+1. Use the **Tempo Figma Plugin** in Figma to export your designs
+2. The plugin extracts layout, typography, colors, and images from your Figma frames
+3. In Tempo, the AI chat receives the Figma data and generates corresponding React components
+
+## What Gets Imported
+
+| Element | How It's Handled |
+|---------|-----------------|
+| **Layout** | Converted to flexbox / CSS Grid |
+| **Typography** | Font family, weight, size, line height, letter spacing extracted |
+| **Colors** | Mapped to your design tokens or inline styles |
+| **Images & icons** | Exported and added to your project assets |
+| **Google Fonts** | Automatically added to your project |
+
+## Using the Figma Plugin
+
+<Steps>
+  <Step title="Install the plugin">
+    Search for "Tempo" in the Figma Community plugins and install it.
+  </Step>
+  <Step title="Select frames in Figma">
+    Select the frames or components you want to export.
+  </Step>
+  <Step title="Run the plugin">
+    Open the Tempo plugin and click Export.
+  </Step>
+  <Step title="Import in Tempo">
+    In your Tempo workspace, the AI chat will receive the design data and generate the corresponding code.
+  </Step>
+</Steps>
+
+<Tip>For best results, keep your Figma layers well-organized with clear naming. The plugin maps Figma layer names to component and element names in your code.</Tip>

@@ -1,0 +1,40 @@
+---
+title: "Deployment"
+description: "Deploy your app directly from Tempo"
+---
+
+Tempo can deploy your code to a live preview URL so you can share a running version of your app without leaving the editor.
+
+## How It Works
+
+When you generate code through the AI chat, Tempo can automatically deploy it as a **Vercel Edge Function** with a preview URL.
+
+<Steps>
+  <Step title="Build with AI">
+    Use the AI chat to create or modify your app.
+  </Step>
+  <Step title="Auto-deploy triggers">
+    Tempo deploys the result and generates a preview URL.
+  </Step>
+  <Step title="Preview link">
+    A deployment card appears in the chat with a link to your live app.
+  </Step>
+</Steps>
+
+## Preview URLs
+
+- Preview URLs are **temporary** — they expire after 48 hours
+- Click **Claim Now** on the deployment card to manage it in Vercel and set up a permanent URL
+- You can deploy updates, and the preview URL will reflect the latest version
+
+## Deployment Status
+
+The deployment card in the chat shows:
+
+| Status | Meaning |
+|--------|---------|
+| **Deploying** | Build in progress |
+| **Ready** | Live and accessible |
+| **Error** | Build failed — check the logs |
+
+<Info>Deployment is handled automatically through the AI chat. You don't need a separate Vercel account to get preview URLs, but you'll need one to claim and manage permanent deployments.</Info>

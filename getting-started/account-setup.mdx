@@ -1,0 +1,61 @@
+---
+title: "Account & Authentication"
+description: "Sign in and connect your git provider"
+---
+
+## Signing In
+
+When you first open Tempo, you'll be prompted to sign in. Tempo uses social login through your git provider:
+
+- **GitHub** login
+- **GitLab** login
+- **Bitbucket** login
+
+Signing in with a git provider automatically connects that provider for cloning and pushing repos.
+
+## Connecting Additional Git Providers
+
+You can connect multiple git providers. To add another:
+
+1. Click your avatar in the top right and select **User Settings**
+2. This opens your account management page where you can connect additional providers
+3. Once connected, you can clone and push to repos on any of your linked providers
+
+<Info>You can connect multiple providers at the same time. For example, sign in with GitHub but also connect GitLab for work projects.</Info>
+
+## GitHub Personal Access Token
+
+For advanced GitHub API features, you can optionally configure a **Personal Access Token (PAT)**:
+
+1. Open the user menu (top right)
+2. Go to **Preferences**
+3. Select the **Github Access Token** tab
+4. Enter your token (format: `ghp_...`)
+
+<Tip>When creating a PAT on GitHub, select all **repo** permissions and set no expiration for the smoothest experience. See [GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) for instructions.</Tip>
+
+The PAT is used alongside your OAuth connection. If both exist, Tempo checks the PAT first.
+
+## Managing Your Account
+
+- **User Settings**: Click your avatar in the top right and select **User Settings** to manage your profile, email, and connected accounts
+- **Preferences**: Access nudge settings and GitHub token configuration
+- **My Plan**: View your current plan and usage
+- **Logout**: Click your avatar and select **Logout**
+
+## Subscription Plans
+
+Tempo offers several plans based on AI credit usage:
+
+| Plan | Price | AI Credits |
+|------|-------|------------|
+| **Free** | $0/mo | 30 credits (max 5/day) |
+| **Pro** | $30/mo | 150 credits |
+| **Scale** | $50/mo | 250 credits |
+| **Ultimate** | $100/mo | 555 credits |
+| **Power** | $350/mo | 2,150 credits |
+| **Unlimited** | $500/mo | Unlimited |
+
+You can also purchase **bonus credits** ($50 for 250 credits, one-time, never expire) on any paid plan.
+
+View your current plan and remaining credits from the user menu by clicking **My Plan**. Subscription billing is managed through Stripe.

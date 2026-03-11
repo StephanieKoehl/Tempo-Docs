@@ -1,0 +1,26 @@
+---
+title: "Sharing Issues"
+description: "Share links fail to generate or open"
+---
+
+## Share Link Fails to Generate
+
+**Checklist:**
+1. Make sure all repos have a remote configured:
+   ```bash
+   git remote -v
+   ```
+2. Verify you have push access to the remote
+3. Commit or stash any uncommitted changes — Tempo needs to push before sharing
+
+## Recipient Can't Open Share Link
+
+**Requirements for the recipient:**
+1. Tempo must be installed and have been opened at least once (this registers the `tempo://` protocol handler)
+2. They need git access to the same repositories (same GitHub/GitLab/Bitbucket permissions)
+3. Their network must allow cloning from the repo's remote URL
+
+**If the link doesn't open Tempo:**
+- On macOS, try opening it in a browser — the OS should prompt to open Tempo
+- Make sure Tempo is set as the default handler for `tempo://` links
+- Try opening Tempo manually first, then clicking the link again

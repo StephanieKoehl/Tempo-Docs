@@ -1,0 +1,41 @@
+---
+title: "Port Conflicts"
+description: "Dev server port is already in use"
+---
+
+## Symptom
+
+Dev server fails to start because another process is already using the port, or you can't run dev servers in two workspaces at the same time.
+
+## Find What's Using the Port
+
+```bash
+# macOS/Linux
+lsof -i :5173
+
+# Windows
+netstat -ano | findstr :5173
+```
+
+## Free the Port
+
+```bash
+# Kill the process using the port
+kill -9 <PID>
+```
+
+## Running Multiple Workspaces
+
+Each workspace uses the port from its `tempo.config.json`. To run multiple dev servers simultaneously, each needs a different port:
+
+**Workspace A** — `tempo.config.json`:
+```json
+{ "devServerPort": 5173 }
+```
+
+**Workspace B** — `tempo.config.json`:
+```json
+{ "devServerPort": 5174 }
+```
+
+Alternatively, stop the dev server in one workspace before starting another.

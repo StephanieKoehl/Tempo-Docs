@@ -1,0 +1,66 @@
+---
+title: "Workspaces"
+description: "Isolated development environments with git worktree branches"
+---
+
+A **workspace** is an isolated development environment for a specific task or feature. Each workspace gets its own copy of the code on its own git branch, so you can work on multiple things in parallel without conflicts.
+
+## Creating a Workspace
+
+1. Find your project in the left sidebar
+2. Click **Create Workspace**
+3. The workspace appears with a chat tab ready to go
+
+## How It Works Under the Hood
+
+When you create a workspace, Tempo:
+
+1. Creates a workspace directory inside your project (under `.tempo/workspaces/` or `tempo/workspaces/`)
+2. For each repo in your project, creates a **git worktree** — a lightweight, isolated copy of the code
+3. The worktree starts from the latest version of your selected branch (defaults to `main`)
+
+<Info>Each workspace gets its own ephemeral branch (e.g., `stephanie/my-feature`). This branch is based on the latest remote version of whichever branch you picked.</Info>
+
+## Workspace Isolation
+
+Changes in one workspace are completely independent:
+
+- Editing files in Workspace A doesn't affect Workspace B
+- Each workspace can be on a different branch
+- Each workspace can run its own dev server
+- Deleting a workspace doesn't touch your original repo
+
+## Managing Workspaces
+
+| Action | How |
+|--------|-----|
+| **Create** | Click `+` on a project in the sidebar |
+| **Select** | Click a workspace in the sidebar |
+| **Rename** | Right-click the workspace name |
+| **Delete** | Right-click and select Delete |
+| **Pin** | Pin to keep at the top of the list |
+| **Archive** | Hide from main view but keep data |
+
+## Auto-Naming
+
+When you send your first chat message in a new workspace, Tempo automatically generates a name based on the message content. This name is also used for the workspace's git branch.
+
+## Workspace Modes
+
+| Mode | Storage | Best For |
+|------|---------|----------|
+| **Worktree** | Inside your project directory | Full isolation, parallel feature work |
+| **Inline** | Inside the repo itself | Single-repo projects |
+
+## Multi-Repo Workspaces
+
+A single workspace can contain multiple repos. For example:
+
+```
+my-project/my-workspace/
+├── frontend/     ← worktree of your frontend repo
+├── backend/      ← worktree of your backend repo
+└── infra/        ← worktree of your infra repo
+```
+
+Each repo gets its own independent branch. You can switch branches per repo without affecting the others.

@@ -1,0 +1,30 @@
+---
+title: "Git Lock Errors"
+description: "index.lock or 'another git process seems to be running'"
+---
+
+## Symptom
+
+Operations fail with messages like:
+- `index.lock: File exists`
+- `another git process seems to be running`
+- `cannot lock ref`
+- `could not lock`
+
+## Why This Happens
+
+A previous git operation didn't finish cleanly (e.g., Tempo crashed, your machine lost power), leaving a `.lock` file behind. Or multiple git operations are running simultaneously on the same repo.
+
+## Fix
+
+Tempo automatically retries git operations up to **5 times** with increasing delays. If it still fails after retrying:
+
+```bash
+# Find and remove stale lock files in the main repo
+find .git -name "*.lock" -delete
+
+# Or for a specific worktree
+find /path/to/worktree/.git -name "*.lock" -delete
+```
+
+<Warning>Only delete `.lock` files if you're sure no other git operation is actively running. If another git process is genuinely in progress, wait for it to finish.</Warning>

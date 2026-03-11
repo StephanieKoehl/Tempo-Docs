@@ -1,0 +1,40 @@
+---
+title: "Sharing"
+description: "Share workspace snapshots with your team"
+---
+
+Share your workspace state with teammates so they can see exactly what you're working on.
+
+## How to Share
+
+<Steps>
+  <Step title="Click Share">
+    Click the **Share** button in the top bar.
+  </Step>
+  <Step title="Handle uncommitted changes">
+    Tempo checks for uncommitted changes and prompts you to commit if needed.
+  </Step>
+  <Step title="Choose push target">
+    Push to the **current branch** or create a **new branch**.
+  </Step>
+  <Step title="Link is generated">
+    A share link is created and copied to your clipboard automatically.
+  </Step>
+</Steps>
+
+## What Gets Shared
+
+The share link captures your exact workspace state:
+- All repos at their current commits
+- Design pages and storyboard layouts
+- PRD documents
+- The branch each repo is on
+
+## Opening a Shared Link
+
+When someone opens a `tempo://` share link:
+1. Tempo opens automatically (the `tempo://` protocol handler is registered when the app runs)
+2. The workspace is reconstructed with the same repos, commits, and design files
+3. They need git access to the same repositories
+
+<Info>Share links use the `tempo://` protocol. The recipient must have Tempo installed and have opened it at least once for the protocol to be registered.</Info>

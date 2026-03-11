@@ -1,0 +1,53 @@
+---
+title: "Workspace Creation Fails"
+description: "Errors when trying to create a new workspace"
+---
+
+## Symptom
+
+You get an error when clicking **Create Workspace**, or the workspace doesn't appear in the sidebar.
+
+## Common Causes
+
+<AccordionGroup>
+  <Accordion title="Directory already exists">
+    The target workspace directory already exists on disk.
+
+    **Fix**: Delete the workspace directory manually or use a different workspace name. You can find the path by checking `git worktree list` in your project's repo.
+  </Accordion>
+  <Accordion title="Git lock file from a previous operation">
+    A previous git operation didn't finish cleanly, leaving a `.lock` file.
+
+    **Fix**: Tempo automatically retries up to 5 times. If it still fails:
+    ```bash
+    find .git -name "*.lock" -delete
+    ```
+  </Accordion>
+  <Accordion title="Branch doesn't exist">
+    The target branch can't be found locally or on the remote.
+
+    **Fix**: Fetch the latest branches and verify:
+    ```bash
+    git fetch origin --prune
+    git branch -a
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Manual Cleanup
+
+If a workspace gets stuck in a half-created state:
+
+```bash
+# List all worktrees
+git worktree list
+
+# Remove a stale worktree
+git worktree remove /path/to/worktree --force
+
+# Clean up stale references
+git worktree prune
+
+# Delete orphaned ephemeral branch
+git branch -D stephanie/workspace-name
+```

@@ -1,0 +1,59 @@
+---
+title: "Projects"
+description: "Group repositories and manage your codebases"
+---
+
+A **project** groups one or more repositories that you work on together. For example, a full-stack app might have a `frontend` and `backend` repo in the same project.
+
+## Creating a Project
+
+| Method | Description |
+|--------|-------------|
+| **Open Repository** | Browse to a local git repo on your machine |
+| **Open Multiple Repositories** | Add several repos to one project |
+| **Clone from URL** | Clone a remote repo by HTTPS, SSH, or `git://` URL |
+| **Create from Template** | Start from a blank starter template |
+
+## Project Modes
+
+When creating a project, you choose how Tempo stores its data (designs, PRDs):
+
+<CardGroup cols={2}>
+  <Card title="Inline (Recommended)" icon="file-code">
+    Tempo data lives in a `tempo/` folder inside your repo. Simple — one directory to manage, and the data travels with the repo.
+  </Card>
+  <Card title="Meta-Repo (Advanced)" icon="folder-tree">
+    Tempo creates a separate wrapper repository around your code repos. Better for multi-repo projects where you don't want Tempo files in each individual repo.
+  </Card>
+</CardGroup>
+
+## Project Settings
+
+Each project has:
+- A **name** — auto-generated from the repo name, or set manually
+- A **color** — auto-generated, used in the sidebar
+- One or more **repositories** with their git URLs and paths
+- **Environment variables** — configure env vars for your dev server
+
+Access project settings by pressing `Alt+9` or clicking the gear icon.
+
+## Multi-Repo Projects
+
+A single project can contain multiple repositories. This is useful for full-stack apps:
+
+```
+My Project
+├── frontend/   ← React app (GitHub)
+├── backend/    ← API server (GitHub)
+└── infra/      ← Terraform configs (GitLab)
+```
+
+Each repo can come from a different git provider and is managed independently.
+
+## Non-Git Folders
+
+If you select a folder that isn't a git repository, Tempo will prompt you to initialize one:
+
+1. A dialog appears: "Initialize git repository?"
+2. Choose whether to use the meta-repo structure
+3. If confirmed, Tempo runs `git init` and creates your project

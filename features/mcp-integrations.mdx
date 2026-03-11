@@ -1,0 +1,46 @@
+---
+title: "MCP Integrations"
+description: "Extend Tempo with Model Context Protocol plugins"
+---
+
+The **MCP Store** lets you connect external tools and services to your Tempo workspace through the Model Context Protocol.
+
+## What Is MCP?
+
+MCP (Model Context Protocol) is an open standard that lets AI assistants interact with external tools — databases, APIs, services, and more. When you install an MCP integration in Tempo, Claude gains the ability to read from and write to that service directly.
+
+## Browsing the Store
+
+1. Open the **App Store** panel from the left sidebar (or press `Alt+7`)
+2. Browse **Featured** integrations or search by name
+3. Click an integration to see its description and capabilities
+
+## Installing an Integration
+
+1. Find the MCP you want in the store
+2. Click **Install**
+3. Configure any required credentials (API keys, connection URLs, etc.)
+4. The integration is now available to Claude in your workspace
+
+## Popular Integrations
+
+The store shows **Popular MCPs** — featured integrations that are pre-configured and ready to install.
+
+## Adding a Custom MCP
+
+If you have your own MCP server or one that isn't in the store:
+
+1. Click **Add Custom MCP** in the store
+2. Enter a server name and URL
+3. Choose the transport type (HTTP or SSE)
+4. Optionally add instructions and documentation links
+5. Test the connection
+
+<Info>Custom MCP servers require a **Scale** plan or higher. Free and Pro plans can only use featured integrations from the store.</Info>
+
+## Connection Status
+
+Each installed MCP shows its connection status:
+- **Connected** — working normally
+- **Disconnected** — check your credentials or server URL
+- **Error** — see the error message for details
