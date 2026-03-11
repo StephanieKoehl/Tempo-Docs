@@ -1,0 +1,34 @@
+---
+title: "Terminal Issues"
+description: "Terminal won't open or disconnects"
+---
+
+## Terminal Won't Open
+
+**Possible causes:**
+
+- **Workspace path doesn't exist** — the workspace directory was deleted or moved. See [Workspace path not found](/troubleshooting/workspace-path-not-found).
+- **Connection issue** — the terminal connects via WebSocket to your workspace environment. Check that your workspace is properly initialized.
+
+**What to try:**
+1. Close and reopen the terminal panel
+2. Create a new terminal tab (click `+`)
+3. If no tabs work, try deleting the workspace and recreating it
+
+## Terminal Disconnects After Inactivity
+
+Terminal sessions have a **10-minute inactivity timeout**. If your terminal stops responding:
+
+- Create a new terminal tab — your workspace files are unaffected
+- This is by design to free up system resources
+- Any background processes (like a dev server) running in the terminal will be stopped when the session times out
+
+<Tip>If you need a long-running process like a dev server, use the built-in [Dev Server](/features/dev-server) feature instead of running it in a terminal tab — it's managed separately and won't time out.</Tip>
+
+## Terminal Shows Wrong Directory
+
+If the terminal opens in an unexpected directory:
+
+1. Run `pwd` to check the current path
+2. The terminal should start in your workspace root
+3. If it's in the wrong place, your workspace may have a broken path — see [Workspace path not found](/troubleshooting/workspace-path-not-found)

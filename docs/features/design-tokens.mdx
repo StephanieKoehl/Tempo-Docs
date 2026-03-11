@@ -1,0 +1,52 @@
+---
+title: "Design Tokens"
+description: "Manage colors, typography, and dark mode for your project"
+---
+
+Design tokens let you define reusable colors and text styles that stay consistent across your entire project.
+
+## Color Tokens
+
+Define a palette of named colors that can be applied to any element on the canvas.
+
+| Action | How |
+|--------|-----|
+| **Add a color** | Click `+` in the Color Tokens section |
+| **Edit a color** | Click a swatch to open the color picker |
+| **Rename** | Right-click a token and select Rename |
+| **Delete** | Right-click a token and select Delete |
+
+Colors are stored as CSS custom properties, so changing a token updates every element that references it.
+
+## Text Styles
+
+Group your typography into reusable styles — heading sizes, body text, captions, etc.
+
+| Property | What It Controls |
+|----------|-----------------|
+| **Font family** | The typeface (e.g., Inter, Roboto) |
+| **Font weight** | Thin through Black |
+| **Font size** | Size in pixels |
+| **Line height** | Spacing between lines |
+| **Letter spacing** | Space between characters |
+
+<Tip>Tempo automatically integrates Google Fonts. When you use a Google Font in your design tokens, it's added to your project.</Tip>
+
+## Dark Mode
+
+Tempo supports a built-in dark mode toggle for your canvas and components.
+
+**How it works:**
+1. Click the sun/moon toggle in the design tokens panel (or press `X`) to switch between light and dark
+2. Tempo can **auto-generate dark color tokens** from your light palette — it uses semantic mapping (e.g., light backgrounds become dark, foreground colors become light) and checks for WCAG AA contrast compliance
+3. Each canvas tracks its own dark mode state independently
+
+<Info>Dark mode state is tracked per-canvas. Switching dark mode on one canvas doesn't affect others.</Info>
+
+## Where Tokens Are Stored
+
+Design tokens are part of your project's Tempo data:
+- **Inline mode**: Inside the `tempo/` folder in your repo
+- **Meta-repo mode**: In the workspace root
+
+Since tokens are tracked by git, they travel with your code and are shared when you share a workspace.

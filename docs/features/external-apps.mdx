@@ -1,0 +1,26 @@
+---
+title: "Working with External Editors"
+description: "Use your workspace files in other tools"
+---
+
+Since every Tempo workspace is a real directory on your machine, you can open and edit your workspace files in any external editor or tool.
+
+## Where Your Workspace Lives
+
+Each workspace is a real directory on your machine. To find its path, run `pwd` in the Tempo terminal — the workspace directory is your working directory.
+
+## Using External Editors
+
+To work on your Tempo workspace in another editor:
+
+1. Find the workspace path by running `pwd` in the Tempo terminal
+2. Open that folder in your preferred editor (VS Code, Cursor, Vim, etc.)
+3. Any changes you make externally will be picked up by Tempo's file watcher and reflected in the canvas and diff view
+
+<Info>Tempo watches the workspace directory for file changes. Edits made in an external editor are detected automatically — you don't need to refresh or restart.</Info>
+
+## Tips
+
+- You can run `git status` in the Tempo terminal or any external terminal to see pending changes regardless of where they were made
+- The workspace is a real git worktree, so standard git commands work as expected
+- If you need the full path, check the terminal prompt or run `pwd` in the Tempo terminal

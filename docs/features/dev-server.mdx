@@ -1,0 +1,58 @@
+---
+title: "Dev Server"
+description: "Launch and manage your project's development server"
+---
+
+Tempo can launch your project's dev server directly from the toolbar so you can preview your app while you work.
+
+## Starting the Dev Server
+
+<Steps>
+  <Step title="Click Start Tempobook">
+    Click the button in the toolbar.
+  </Step>
+  <Step title="Dependencies install">
+    Tempo runs your `installCommand` (e.g., `npm install`).
+  </Step>
+  <Step title="Server launches">
+    Tempo runs your `runCommand` (e.g., `npm run dev`).
+  </Step>
+  <Step title="Health check">
+    Tempo waits up to 90 seconds for the server to respond on the configured port.
+  </Step>
+</Steps>
+
+## Server Status
+
+| Status | Meaning |
+|--------|---------|
+| **Idle** | Not running |
+| **Analyzing** | Reading project configuration |
+| **Starting** | Installing dependencies and launching |
+| **Running** | Server is live and healthy |
+| **Stopping** | Shutting down |
+| **Error** | Failed to start — check terminal logs |
+
+## Stopping the Server
+
+Click the running status button and select **Stop**, or use `Ctrl+C` in the terminal.
+
+## Configuration
+
+Tempo reads from `tempo.config.json` in your repo root:
+
+```json
+{
+  "framework": "REACT_ROUTER_V7",
+  "packageManager": "npm",
+  "installCommand": "npm install",
+  "runCommand": "npm run dev -- --port 5173",
+  "devServerPort": 5173
+}
+```
+
+<Info>If this file doesn't exist, Tempo will attempt to auto-detect your project's framework and settings.</Info>
+
+## Running Multiple Dev Servers
+
+Each workspace can run its own dev server. To run multiple simultaneously, make sure each uses a different port in its `tempo.config.json`.

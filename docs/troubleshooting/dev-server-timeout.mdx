@@ -1,0 +1,30 @@
+---
+title: "Dev Server Timeout"
+description: "Timed out waiting for dev server on port XXXX"
+---
+
+## Symptom
+
+You see: `Timed out waiting for dev server on port XXXX`
+
+## Why This Happens
+
+Tempo waits **up to 90 seconds** for the server to respond on the configured port. If your project takes longer to build, or the port is wrong, it times out.
+
+## Fixes
+
+1. **Verify the port**: Make sure `devServerPort` in `tempo.config.json` matches the port your dev server actually uses.
+
+2. **Try running manually**: Open the terminal and run the dev command yourself:
+   ```bash
+   npm run dev
+   ```
+   This will show you the exact error or which port the server actually starts on.
+
+3. **Check for build errors**: The terminal output will show compilation errors that prevent the server from starting.
+
+4. **Slow builds**: If your project genuinely takes more than 90 seconds to build, try running the install step separately first:
+   ```bash
+   npm install
+   npm run dev
+   ```

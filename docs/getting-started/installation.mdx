@@ -1,0 +1,85 @@
+---
+title: "Installation"
+description: "Download and install Tempo on your machine"
+---
+
+## Download
+
+Download the latest release from [tempo-electron.vercel.app](https://tempo-electron.vercel.app/).
+
+<Tabs>
+  <Tab title="macOS">
+    | Chip | Format | File | Size |
+    |------|--------|------|------|
+    | Apple Silicon | `.dmg` | Tempo-0.0.18-arm64.dmg | 181.1 MB |
+    | Apple Silicon | `.zip` | Tempo-0.0.18-arm64-mac.zip | 174.5 MB |
+    | Intel | `.dmg` | Tempo-0.0.18.dmg | 187.2 MB |
+    | Intel | `.zip` | Tempo-0.0.18-mac.zip | 180.5 MB |
+
+    **To install**: Open the `.dmg` and drag Tempo to your Applications folder.
+  </Tab>
+  <Tab title="Windows">
+    | Format | File | Size |
+    |--------|------|------|
+    | `.exe` | Tempo.Setup.0.0.18.exe | 123.3 MB |
+
+    **To install**: Run the `.exe` installer and follow the prompts.
+  </Tab>
+  <Tab title="Linux">
+    | Format | File | Size |
+    |--------|------|------|
+    | `.AppImage` | Tempo-0.0.18-arm64.AppImage | 149.3 MB |
+
+    **To install**: Make the AppImage executable and run it:
+    ```bash
+    chmod +x Tempo-0.0.18-arm64.AppImage
+    ./Tempo-0.0.18-arm64.AppImage
+    ```
+  </Tab>
+</Tabs>
+
+## System Requirements
+
+| Requirement | Minimum |
+|-------------|---------|
+| **Git** | 2.5+ (for worktree support) |
+| **Node.js** | 20.x (for running dev servers) |
+| **macOS** | Apple Silicon (arm64) or Intel (x64) |
+| **Windows** | x64 |
+| **Linux** | arm64 |
+
+## Prerequisites
+
+Before using Tempo, make sure you have these set up:
+
+<Steps>
+  <Step title="Install Git">
+    ```bash
+    git --version
+    ```
+    If not installed, see the [Git troubleshooting page](/troubleshooting/git-not-found).
+  </Step>
+  <Step title="Configure your Git identity">
+    ```bash
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+    ```
+  </Step>
+  <Step title="Set up git provider credentials">
+    You'll need either SSH keys or HTTPS credentials to clone and push repos. Test your access:
+    ```bash
+    ssh -T git@github.com
+    ```
+    If this fails, see [GitHub authentication](/troubleshooting/github-auth). For GitLab and Bitbucket, use your provider's equivalent SSH setup.
+  </Step>
+  <Step title="Install Node.js 20+">
+    Node.js is required for running dev servers inside your workspaces. Tempo itself doesn't require it to launch, but you'll need it to preview your projects.
+    ```bash
+    node --version   # should output v20.x.x or higher
+    ```
+  </Step>
+</Steps>
+
+## Auto-Updates
+
+Tempo automatically downloads updates in the background. When a new version is ready, a notification appears with a **Restart** button. Click it to install and relaunch, or dismiss it — Tempo will remind you again later. Updates are also applied automatically when you quit the app.

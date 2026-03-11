@@ -1,0 +1,80 @@
+---
+title: "Git & Branching"
+description: "Branch management, diffs, and version control"
+---
+
+Tempo is built on git. Every workspace is a git branch, and all changes are tracked as real commits.
+
+## Supported Providers
+
+Tempo works with multiple git hosting providers:
+
+| Provider | Features |
+|----------|----------|
+| **GitHub** | Clone, push, pull, create repos, branch linking |
+| **GitLab** | Clone, push, pull, branch management |
+| **Bitbucket** | Clone, push, pull, branch management |
+
+You can connect multiple providers simultaneously. See [Account & Authentication](/getting-started/account-setup) for setup.
+
+## Branch Indicator
+
+The toolbar shows which branch each repo is on. Click it to see available branches or switch to a different one. If your branch is ahead or behind the remote, a counter shows how many commits.
+
+## Switching Branches
+
+1. Click the branch indicator in the toolbar
+2. Search or select a branch from the dropdown (both local and remote branches are shown)
+3. If you have uncommitted changes, Tempo will warn you before switching
+
+<Warning>Force-switching branches will discard any uncommitted changes. Commit or stash your work first if you want to keep it.</Warning>
+
+## Committing Changes
+
+1. Open the **Git** panel from the left sidebar (`Alt+5`)
+2. Review modified files in the changes list
+3. Type a commit message (use `Shift+Enter` for multiline messages)
+4. Click **Commit**
+
+## Pushing & Pulling
+
+| Action | What It Does |
+|--------|-------------|
+| **Push** | Send your commits to the remote (e.g., GitHub) |
+| **Pull** | Fetch and merge the latest changes from the remote |
+
+If pulling detects conflicts, Tempo will notify you so you can resolve them.
+
+## Discarding Changes
+
+To undo changes to a specific file, find it in the changes list and click the discard button. This reverts the file to its last committed state.
+
+## Viewing Diffs
+
+1. Open the **Changes** tab in the right panel
+2. See all modified files grouped by repository
+3. Click any file to open a side-by-side diff view
+4. Use the branch dropdown to compare against a different base branch
+
+Each changed file shows:
+- **Status**: Added, modified, deleted, or renamed
+- **Line counts**: Additions and deletions
+
+## How Workspace Branches Work
+
+When you create a workspace, Tempo creates an **ephemeral branch** for each repo:
+
+- The branch is named after you and the workspace (e.g., `stephanie/add-dark-mode`)
+- It starts from the latest version of your selected branch (usually `origin/main`)
+- The branch is local-only and isolated to this workspace
+- When you delete the workspace, the ephemeral branch is cleaned up automatically
+
+## Creating a New Repository
+
+You can create a new repository directly from Tempo:
+
+1. Open the **Git** panel
+2. Click **Create new repository**
+3. Choose your provider (GitHub, GitLab, or Bitbucket)
+4. Select the organization and enter a name
+5. The repo is created on the remote and linked to your project
