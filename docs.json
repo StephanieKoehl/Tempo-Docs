@@ -1,15 +1,32 @@
 {
   "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
   "name": "Tempo",
+  "description": "Documentation for Tempo — the desktop app that combines a visual design canvas with a real, running codebase.",
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.svg",
+    "href": "https://www.tempolabs.ai"
   },
   "favicon": "/favicon.svg",
   "colors": {
     "primary": "#6366F1",
     "light": "#818CF8",
     "dark": "#4F46E5"
+  },
+  "search": {
+    "placeholder": "Search docs..."
+  },
+  "seo": {
+    "indexing": "navigable"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/TempoLabsAI"
+      }
+    ]
   },
   "navigation": {
     "tabs": [
@@ -104,7 +121,9 @@
       }
     ]
   },
-  "footerSocials": {
-    "github": "https://github.com/TempoLabsAI"
+  "footer": {
+    "socials": {
+      "github": "https://github.com/TempoLabsAI"
+    }
   }
 }
