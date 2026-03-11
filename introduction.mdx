@@ -1,31 +1,65 @@
 ---
 title: "Introduction"
-description: "What is Tempo and why use it"
+description: "Build real software visually — Tempo combines a design canvas, code editor, and AI in one desktop app."
 ---
 
-Tempo is a desktop application that combines a visual design canvas with a real, running codebase. It lets designers, PMs, and engineers create, prototype, and collaborate on user interfaces while making real code changes under the hood.
+# Design it. Code it. Ship it. All in one app.
 
-## What Makes Tempo Different
+Tempo is a desktop app where every visual change writes real code and every line of code renders live on a canvas. No handoffs, no mockups that go stale, no "translating designs into code" — just one unified workflow from idea to production.
 
-Unlike traditional design tools that produce static mockups, Tempo operates directly on your codebase:
+<CardGroup cols={3}>
+  <Card title="Visual Canvas" icon="pen-ruler">
+    A Figma-like surface that edits your actual source files — drag, style, and arrange real components.
+  </Card>
+  <Card title="AI-Powered" icon="sparkles">
+    Built-in AI chat (Claude, GPT, Gemini) that can read, write, and refactor code across your entire project.
+  </Card>
+  <Card title="Git-Native" icon="code-branch">
+    Every workspace is an isolated git branch. Work on multiple features in parallel, then merge when ready.
+  </Card>
+</CardGroup>
 
-- **Visual changes become code changes** — drag an element on the canvas and the corresponding code updates automatically
-- **Three modes in one** — switch between **Design** (visual canvas), **Code** (editor + terminal), and **PRD** (product specs) from the top tabs
-- **AI-powered development** — multiple AI models (Claude, GPT, Gemini) are built in, so you can describe what you want and watch it happen
-- **Real dev server** — your app runs live inside Tempo, not a simulation
-- **Git-native** — every workspace is an isolated git branch, so you can work on multiple features in parallel
+## Why Teams Choose Tempo
 
-## Who Is Tempo For
+**Design tools** produce static mockups that developers have to rebuild from scratch. **Code editors** are powerful but invisible to non-engineers. **AI coding tools** can generate code but have no visual surface to see the result.
+
+Tempo combines all three — so your whole team works in the same place, on the same real codebase, at the same time.
+
+| Traditional Workflow | With Tempo |
+|---------------------|------------|
+| Design in Figma, then hand off specs | Design directly on live components |
+| Manually translate mockups to code | Visual changes become code changes automatically |
+| Switch between 4-5 tools to build a feature | One app: canvas, editor, terminal, AI, git |
+| Wait for deploys to see results | See your running app update in real time |
+
+## What You Can Do
+
+<CardGroup cols={2}>
+  <Card title="Design on a Live Canvas" icon="object-group" href="/features/canvas">
+    Select, move, and style real React components on an infinite canvas. Every edit writes back to your source files.
+  </Card>
+  <Card title="Build with AI" icon="message" href="/features/ai-chat">
+    Describe what you want in plain English. Claude reads your codebase, makes changes across multiple files, and runs commands.
+  </Card>
+  <Card title="Edit Code Directly" icon="code" href="/features/file-editor">
+    A full Monaco editor with syntax highlighting, LSP support, and a built-in terminal when you want precise control.
+  </Card>
+  <Card title="Ship from Tempo" icon="rocket" href="/features/deployment">
+    Commit, push, and deploy — all without leaving the app. One-click Vercel deploys included.
+  </Card>
+</CardGroup>
+
+## Who It's For
 
 <CardGroup cols={3}>
   <Card title="Designers" icon="palette">
-    Edit UI visually on a Figma-like canvas that writes real code.
+    Edit UI visually on a canvas that writes real, production-ready code — not a static mockup.
   </Card>
-  <Card title="Engineers" icon="code">
-    Use the built-in editor, terminal, and AI chat to build features faster.
+  <Card title="Engineers" icon="terminal">
+    Full editor, terminal, and AI chat. Build faster without giving up any control.
   </Card>
-  <Card title="PMs" icon="clipboard-list">
-    Write PRDs, review changes, and share workspace snapshots with the team.
+  <Card title="PMs & Founders" icon="clipboard-list">
+    Write PRDs, review live changes, and share workspace snapshots — no dev environment needed.
   </Card>
 </CardGroup>
 
@@ -40,13 +74,13 @@ Unlike traditional design tools that produce static mockups, Tempo operates dire
 | **Chat** | An AI conversation thread tied to a workspace |
 | **Design Tokens** | Reusable colors and text styles for your project |
 
-## Next Steps
+## Get Started
 
 <CardGroup cols={2}>
   <Card title="Install Tempo" icon="download" href="/getting-started/installation">
-    Download and set up the app.
+    Download the app and connect your git provider.
   </Card>
-  <Card title="Quick Start" icon="rocket" href="/getting-started/quickstart">
-    Create your first project in under 5 minutes.
+  <Card title="Quick Start" icon="play" href="/getting-started/quickstart">
+    Create your first project and start building in under 5 minutes.
   </Card>
 </CardGroup>
